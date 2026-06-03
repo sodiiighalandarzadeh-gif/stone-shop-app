@@ -40,10 +40,13 @@ app.post("/products", async (req, res) => {
   }
 })
 
+// پورت مناسب برای لوکال و هاست
+const PORT = process.env.PORT || 5000
+
 // اتصال دیتابیس و اجرای سرور
 sequelize.sync().then(() => {
-  app.listen(5000, () => {
-    console.log("Server running on port 5000 🚀")
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT} 🚀`)
   })
 })
 .catch(err => {
